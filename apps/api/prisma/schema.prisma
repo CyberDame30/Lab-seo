@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String?
+  role      UserRole @default(USER)
+  createdAt DateTime @default(now())
+
+  auctions  Auction[] @relation("AuctionOwner")
+  bids      Bid[]
+}
+
+model Auction {
+  id           String   @id @default(cuid())
+  title        String
+  description  String?
+  imageUrl     String?
+  category     String   @default("Інше")
+  startPrice   Int
+  minStep      Int
+  currentPrice Int
+  endsAt       DateTime
+  isClosed     Boolean  @default(false)
+  createdAt    DateTime @default(now())
+
+  ownerId String
+  owner   User @relation("AuctionOwner", fields: [ownerId], references: [id])
+
+  bids Bid[]
+}
+
+model Bid {
+  id        String   @id @default(cuid())
+  amount    Int
+  createdAt DateTime @default(now())
+
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+
+  auctionId String
+  auction   Auction  @relation(fields: [auctionId], references: [id])
+
+  @@index([auctionId, createdAt])
+}

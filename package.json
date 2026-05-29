@@ -1,0 +1,14 @@
+{
+  "name": "hammertime-project",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  
+  "scripts": {
+     "dev": "npm run dev:api & npm run dev:web",
+     "dev:api": "npm --prefix apps/api run dev",
+     "dev:web": "npm --prefix apps/web run dev",
+     "prisma:generate": "prisma generate",
+     "prisma:migrate": "prisma migrate dev --name init",
+     "seed": "tsx prisma/seed.ts"
+  }
+}
