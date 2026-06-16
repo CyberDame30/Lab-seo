@@ -1,0 +1,432 @@
+# 🔨 HammerTime Auction Platform
+
+A modern real-time online auction platform built with Vue 3, TypeScript, Node.js, PostgreSQL, Prisma ORM, and Socket.IO.
+
+![HammerTime](https://img.shields.io/badge/Vue-3-green)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)
+![Node.js](https://img.shields.io/badge/Node.js-20-green)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-blue)
+![Socket.IO](https://img.shields.io/badge/Socket.IO-Realtime-black)
+
+---
+
+## 📖 Overview
+
+HammerTime is a full-stack web application designed for conducting online auctions with real-time bidding functionality.
+
+The platform allows users to browse auction lots, place bids, manage favorite items, purchase products, and participate in live auctions where all price updates are synchronized instantly between connected clients.
+
+The project was developed as a Bachelor's Thesis in Software Engineering and demonstrates modern web application architecture using a client-server approach.
+
+---
+
+## ✨ Key Features
+
+### 👤 User Features
+
+* User Registration
+* User Authentication
+* JWT Authorization
+* Personal Profile
+* Auction Browsing
+* Search Auctions
+* Category Filtering
+* View Auction Details
+* Live Bidding
+* Wishlist Management
+* Shopping Cart
+* Order Placement
+* Delivery Selection
+* Payment Method Selection
+
+### 🔥 Real-Time Functionality
+
+* Socket.IO Integration
+* Instant Bid Updates
+* Live Price Synchronization
+* Auction Room Management
+* Real-Time Event Broadcasting
+
+### 🛡️ Administration Features
+
+* Admin Dashboard
+* Create Auctions
+* Edit Auctions
+* Delete Auctions
+* Upload Images
+* Manage Categories
+* Monitor Active Auctions
+
+---
+
+## 🏗️ System Architecture
+
+The platform follows a modern client-server architecture.
+
+Frontend:
+
+* Vue 3
+* TypeScript
+* Vite
+* Vue Router
+* Pinia
+* Axios
+
+Backend:
+
+* Node.js
+* Express.js
+* TypeScript
+* Prisma ORM
+* Socket.IO
+* JWT Authentication
+
+Database:
+
+* PostgreSQL
+
+Infrastructure:
+
+* Docker
+* Docker Compose
+
+---
+
+## 📂 Project Structure
+
+```bash
+HammerTime-project
+│
+├── apps
+│   ├── web
+│   │   ├── src
+│   │   ├── public
+│   │   └── components
+│   │
+│   └── api
+│       ├── src
+│       ├── routes
+│       ├── controllers
+│       ├── services
+│       └── middleware
+│
+├── prisma
+│   ├── schema.prisma
+│   └── migrations
+│
+├── docker
+│   └── docker-compose.yml
+│
+└── README.md
+```
+
+---
+
+## 🗄️ Database Design
+
+Main entities:
+
+### User
+
+```text
+id
+email
+password
+role
+createdAt
+```
+
+### Auction
+
+```text
+id
+title
+description
+imageUrl
+startPrice
+currentPrice
+minStep
+endsAt
+ownerId
+```
+
+### Bid
+
+```text
+id
+amount
+userId
+auctionId
+createdAt
+```
+
+Relationships:
+
+```text
+User
+ ├── Auctions
+ └── Bids
+
+Auction
+ └── Bids
+```
+
+---
+
+## 🔄 Real-Time Bidding Workflow
+
+1. User opens auction page
+2. Client joins Socket.IO room
+3. User places bid
+4. Server validates bid
+5. Database updates current price
+6. Socket.IO emits event
+7. All connected users receive update instantly
+
+```text
+Client A
+    │
+    ▼
+Socket.IO
+    │
+    ▼
+Node.js API
+    │
+    ▼
+PostgreSQL
+    │
+    ▼
+Broadcast Update
+    │
+    ▼
+All Connected Clients
+```
+
+---
+
+## 🔐 Authentication
+
+Authentication is implemented using JWT.
+
+Features:
+
+* Login
+* Registration
+* Protected Routes
+* Role-Based Access Control
+* Admin Authorization
+* Token Validation Middleware
+
+Roles:
+
+```text
+USER
+ADMIN
+```
+
+---
+
+## 🚀 Installation
+
+### Clone Repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/HammerTime-project.git
+
+cd HammerTime-project
+```
+
+---
+
+### Install Dependencies
+
+Frontend
+
+```bash
+cd apps/web
+
+npm install
+```
+
+Backend
+
+```bash
+cd ../api
+
+npm install
+```
+
+---
+
+### Configure Environment Variables
+
+Create:
+
+```bash
+.env
+```
+
+Example:
+
+```env
+DATABASE_URL=postgresql://postgres:postgres@localhost:5432/hammertime
+
+JWT_SECRET=super-secret-key
+
+PORT=4000
+```
+
+---
+
+### Database Setup
+
+Generate Prisma Client
+
+```bash
+npx prisma generate
+```
+
+Run Migrations
+
+```bash
+npx prisma migrate dev
+```
+
+---
+
+### Start Backend
+
+```bash
+npm run dev
+```
+
+---
+
+### Start Frontend
+
+```bash
+npm run dev
+```
+
+---
+
+## 🐳 Docker
+
+Start all services
+
+```bash
+docker compose up -d
+```
+
+Stop services
+
+```bash
+docker compose down
+```
+
+Check running containers
+
+```bash
+docker ps
+```
+
+---
+
+## 📸 Screenshots
+
+### Home Page
+
+* Auction Catalog
+* Search
+* Category Filters
+
+### Auction Details
+
+* Auction Information
+* Live Bidding
+* Bid History
+
+### Authentication
+
+* Login Page
+* Registration Page
+
+### Admin Dashboard
+
+* Auction Management
+* User Administration
+
+---
+
+## 🧪 Testing
+
+Implemented testing scenarios:
+
+✔ User Registration
+
+✔ User Login
+
+✔ JWT Validation
+
+✔ Auction Creation
+
+✔ Auction Editing
+
+✔ Auction Deletion
+
+✔ Bid Placement
+
+✔ Real-Time Synchronization
+
+✔ Wishlist Management
+
+✔ Shopping Cart Operations
+
+---
+
+## 📈 Future Improvements
+
+* Stripe Integration
+* PayPal Integration
+* Email Notifications
+* Auction Analytics
+* Mobile Application
+* Push Notifications
+* Multi-language Support
+* AI Price Recommendation System
+
+---
+
+## 🎓 Academic Context
+
+This project was developed as a Bachelor's Thesis for the Software Engineering program.
+
+Topic:
+
+**Development of the HammerTime Online Auction Web Platform**
+
+University:
+
+**Yuriy Fedkovych Chernivtsi National University**
+
+Department:
+
+**Software Engineering Department**
+
+---
+
+## 👩‍💻 Author
+
+**Elisabeth Rothar**
+
+Software Engineer
+
+GitHub: https://github.com/CyberDame30
+
+---
+
+## 📄 License
+
+This project is intended for educational and research purposes.
+
+MIT License
